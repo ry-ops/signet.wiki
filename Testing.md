@@ -2,7 +2,7 @@
 npm test     # node --test test/*.test.mjs
 ```
 
-**66 tests in 8 files**, covering **all 37 exported functions**. They run offline in well under a second.
+**67 tests in 8 files**, covering **all 38 exported functions**. They run offline in well under a second.
 
 | File | Tests | Covers |
 | --- | ---: | --- |
@@ -12,7 +12,7 @@ npm test     # node --test test/*.test.mjs
 | `dns.test.mjs` | 6 | TXT unquoting and escapes, input cleaning, Cloudflare → Google → Worker fallback, caching, AD flag |
 | `extras.test.mjs` | 4 | MX / null MX / missing, MTA-STS, TLS-RPT and BIMI records, broken records |
 | `score.test.mjs` | 11 | Points add to 100, safe step order, record chaining, SPF fixes, non-sending domains, unchecked lookups, extras guides |
-| `worker.test.mjs` | 8 | Input validation, MTA-STS redirect refusal and limits, BIMI lookup and SVG checks |
+| `worker.test.mjs` | 9 | Input validation, MTA-STS redirect refusal and limits, BIMI lookup and SVG checks, a linear scan of the logo's root tag |
 | `site.test.mjs` | 12 | The generated page: accessibility basics, JSON-LD, links, still frames for drawings, score table and test counts match the code |
 
 ## The fake DNS zone
