@@ -1,5 +1,3 @@
-# Glossary
-
 | Term | Meaning |
 | --- | --- |
 | **Aggregate report (rua)** | Daily XML summary a receiver sends to the DMARC `rua` address: which IPs sent as your domain and whether they passed. |

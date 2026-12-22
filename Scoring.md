@@ -1,5 +1,3 @@
-# Scoring
-
 The score is **100 points in 14 small, named checks**. Every missing point has a reason, a fix and a record. The table is also on the site (*How the 100 points add up*) and is generated from the same code, [`site/js/score.js`](https://github.com/ry-ops/signet/blob/main/site/js/score.js) — a test fails if they ever disagree.
 
 | Area | Check (id) | Points | Earned when |

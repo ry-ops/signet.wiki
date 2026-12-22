@@ -1,5 +1,3 @@
-# Design Decisions
-
 The formal record is [ADR-001: Run the checks in the browser, with an optional Worker](https://github.com/ry-ops/signet/blob/main/docs/adr/ADR-001-browser-first.md) (accepted). This page summarises the decisions and the trade-offs that came with them.
 
 ## Browser-first, no backend
@@ -13,9 +11,9 @@ Every record that matters is public DNS, and browsers can query DNS directly ove
 
 The deploy is a folder of files built by a short script. No database, no accounts, nothing to keep alive.
 
-## An optional, stateless Worker for the gaps
+## A small, stateless Worker for the gaps
 
-A small Cloudflare Worker fetches the MTA-STS file and BIMI logo, and offers a DNS fallback. It stores nothing, only fetches URLs it builds itself, refuses MTA-STS redirects and caps sizes. The site never *requires* it. See [Optional Worker](Optional-Worker).
+A small Cloudflare Worker fetches the MTA-STS file and BIMI logo, and offers a DNS fallback. It stores nothing, only fetches URLs it builds itself, refuses MTA-STS redirects and caps sizes. Signet's copy runs at `signet-api.ry-ops.dev` since 2026-12-22, and anyone can deploy their own with one click. Everything but the two file checks works without it. See [Optional Worker](Optional-Worker).
 
 ## No STARTTLS check
 
@@ -33,4 +31,5 @@ The score is 14 named checks adding to 100 rather than a weighted blend. Every l
 
 - **DKIM discovery is a guess** — 40 common selectors plus whatever the user types. "Not found" is reported as Unknown, not Fail.
 - **Organisational domain uses a heuristic**, not the Public Suffix List, to avoid shipping a large list to every browser. Common cases work; rare suffixes may not.
-- **MTA-STS points come from the DNS record**, since the file can't be read without the Worker.
+- **MTA-STS points come from the DNS record**; the policy file is checked and shown, but a copy of the site without the helper couldn't read it, so it isn't scored.
+- **The helper sees domain names.** Only for domains that publish MTA-STS or BIMI, and it stores nothing — a deliberate trade for checking those files at all.

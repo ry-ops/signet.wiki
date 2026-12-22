@@ -1,5 +1,3 @@
-# SPF — who may send
-
 **Sender Policy Framework** ([RFC 7208](https://www.rfc-editor.org/rfc/rfc7208)) is a TXT record at your domain listing the servers allowed to send its mail. A receiving server checks the connecting server's IP against it.
 
 ```

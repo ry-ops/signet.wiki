@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Check a domain
 
 1. Open **https://ry-ops.github.io/signet/**.

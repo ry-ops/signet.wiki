@@ -1,5 +1,3 @@
-# Reaching 100
-
 A practical order of work. Signet's *How do I get to 100?* list already follows it for your domain; this page explains the reasoning and the waiting periods.
 
 > **The golden rule:** never tighten DMARC until your reports show every legitimate sender passing.

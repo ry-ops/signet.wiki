@@ -1,5 +1,3 @@
-# Delivery Extras
-
 Four records beyond SPF, DKIM and DMARC. Two of them (TLS-RPT and MTA-STS) are worth 5 points each; MX and BIMI don't change the score. When one is missing, the report's **Delivery extras** card shows a *How to add it* guide, and the scored ones also appear as steps in *How do I get to 100?*.
 
 ## MX — where your mail goes
@@ -53,7 +51,7 @@ Signet's guide writes the file for you, filled in with your real MX hosts.
 
 **Hosting options:** any static host with HTTPS and a custom domain — GitHub Pages, Cloudflare Pages, a small Cloudflare Worker, or your existing web server.
 
-**Scoring note:** a browser can't read the policy file (CORS), so the 5 points come from the `_mta-sts` **record**. The [Optional Worker](Optional-Worker) can fetch and check the file itself.
+**Scoring note:** the 5 points come from the `_mta-sts` **record**. The report also fetches and checks the policy file itself through the [helper Worker](Optional-Worker) — redirects refused, MX list and mode shown — since browsers can't read it directly.
 
 ## BIMI — your logo in the inbox
 

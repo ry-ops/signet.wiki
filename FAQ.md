@@ -1,5 +1,3 @@
-# FAQ
-
 The same answers as on the site, plus a few more.
 
 ## What do SPF, DKIM and DMARC each do?
@@ -28,15 +26,27 @@ Check your domain and open the Delivery extras card in the report. Each missing 
 
 ## Does Signet keep the domains I check?
 
-No. Your browser asks Cloudflare's public DNS, or Google's if that fails, directly. Signet has no database and no server of its own that sees your lookups.
+No. Your browser asks Cloudflare's public DNS, or Google's if that fails, directly. Signet has no database, no accounts and no logs. Browsers can't read files from other sites, so when a domain publishes MTA-STS or BIMI, a small Signet helper fetches the policy file or logo; it receives only the domain name and stores nothing.
+
+## Is Signet free?
+
+Yes. Signet is free, needs no sign-up, and its source code is MIT licensed on GitHub, so you can read exactly what it does or run your own copy.
+
+## Do Gmail and Yahoo require SPF, DKIM and DMARC?
+
+Yes, for bulk senders. Since February 2024, Gmail and Yahoo require domains that send them about 5,000 or more messages a day to have SPF and DKIM passing, a DMARC record of at least p=none, and a From address that aligns. Smaller senders still need SPF or DKIM, and every sender is safer with all three.
+
+## Should SPF end in ~all or -all?
+
+Either earns full points. With DMARC at quarantine or reject, ~all is the common choice, because DMARC decides what happens and some receivers reject forwarded mail on -all alone. Use -all for domains that never send mail, and it is fine for most domains once DMARC is at reject.
+
+## What is the difference between p=quarantine and p=reject?
+
+Both tell receivers what to do with mail that fails SPF and DKIM for your From address. quarantine sends it to spam; reject refuses it outright. Move to quarantine once your DMARC reports show your real senders passing, then to reject after a few weeks of clean reports.
 
 ## What can't Signet check?
 
 It can't connect to your mail servers to test encryption (STARTTLS), because browsers can't open those connections and Cloudflare Workers can't use port 25. It also can't see how one particular message was signed; the Authentication-Results header of a received message shows that.
-
-## Why does Signet accept both `~all` and `-all`?
-
-With DMARC at `quarantine` or `reject`, DMARC decides what happens to failing mail, and `~all` avoids some receivers rejecting forwarded mail on SPF alone. `-all` is fine too, and best for domains that never send. See [SPF](SPF#all-or--all).
 
 ## Why isn't MX or BIMI part of the score?
 
@@ -44,7 +54,7 @@ MX doesn't affect whether your mail can be forged, and BIMI is branding rather t
 
 ## Can I run Signet myself?
 
-Yes — it's MIT licensed and has no dependencies. Fork it, run `npm test`, and serve `site/` from any static host. See [Development](Development).
+Yes — it's MIT licensed and has no dependencies. Fork it, run `npm test`, and serve `site/` from any static host. Deploy your own helper Worker with one click ([Optional Worker](Optional-Worker)). See [Development](Development).
 
 ## Can Signet check many domains at once, or on a schedule?
 

@@ -1,5 +1,3 @@
-# DKIM — the signature
-
 **DomainKeys Identified Mail** ([RFC 6376](https://www.rfc-editor.org/rfc/rfc6376)): your mail service signs each outgoing message with a private key, and publishes the matching public key in DNS at `<selector>._domainkey.<domain>`. A receiver reads the selector (`s=`) from the message's `DKIM-Signature` header, fetches the key, and checks the signature — proving the message came from someone holding the key and wasn't changed on the way.
 
 ```

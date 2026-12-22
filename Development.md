@@ -1,5 +1,3 @@
-# Development
-
 ## Requirements
 
 - **Node.js** (CI uses Node 26; anything with the built-in `node --test` runner and ES modules works).

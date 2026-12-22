@@ -1,6 +1,4 @@
-# Optional Worker
-
-The site works fully without it. The Worker ([`worker/`](https://github.com/ry-ops/signet/tree/main/worker)) adds the checks a page on `github.io` can't do on its own, because browsers block reading files from other sites that don't send CORS headers:
+Signet's own copy runs at **https://signet-api.ry-ops.dev** (deployed 2026-12-22) and only answers browsers on `https://ry-ops.github.io`. Everything except the two file checks works without it. The Worker ([`worker/`](https://github.com/ry-ops/signet/tree/main/worker)) adds the checks a page on `github.io` can't do on its own, because browsers block reading files from other sites that don't send CORS headers:
 
 | Endpoint | What it does |
 | --- | --- |
@@ -9,17 +7,23 @@ The site works fully without it. The Worker ([`worker/`](https://github.com/ry-o
 | `GET /dns?name=example.com&type=TXT` | DNS JSON passthrough for browsers that block both public resolvers. Types: `TXT`, `MX`, `A`, `AAAA`, `CNAME`. |
 | `GET /health` | Lists the endpoints. |
 
-Without it, the MTA-STS and BIMI cards say the file check needs the helper; scoring is unaffected.
+On a copy of the site with no helper configured, the MTA-STS and BIMI cards say the file check needs it; scoring is unaffected.
 
 ## Security properties
 
-- **Stores nothing**: no KV, D1, R2, Durable Objects or logs. Keep observability/Logpush off.
+- **Stores nothing**: no KV, D1, R2 or Durable Objects; observability is off in `wrangler.toml`. Keep Logpush off too.
 - **Not an open proxy**: it only fetches URLs it builds from a validated domain name (and, for BIMI, the logo URL it read from DNS itself). Arbitrary URLs are refused.
 - **Input validation**: domains must be valid hostnames; selectors `[a-z0-9_-]{1,63}`; DNS types from the allow-list.
 - **CORS**: `ALLOWED_ORIGINS` (comma-separated) limits which sites may call it from a browser.
 - **Identifies itself** with a `Signet` user agent when fetching policy files.
 
-## Deploy
+## Deploy your own in one click
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ry-ops/signet/tree/main/worker)
+
+The button copies `worker/` into a new repository on your GitHub or GitLab account and deploys it to your Cloudflare account, with builds on each push. It asks for `ALLOWED_ORIGINS` (your site's origin; `*` allows any site) during setup. Then set `workerUrl` in your copy's `site/js/config.js`.
+
+## Or deploy with Wrangler
 
 ```sh
 cd worker

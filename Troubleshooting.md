@@ -1,8 +1,6 @@
-# Troubleshooting
-
 ## "The DNS lookups failed"
 
-The browser couldn't reach Cloudflare's or Google's DNS-over-HTTPS service. Common causes: a privacy extension or ad blocker that blocks DoH endpoints, a company network or firewall, or a captive portal. Try another network or browser profile. If the site has the [Optional Worker](Optional-Worker) configured, it's tried as a last resort.
+The browser couldn't reach Cloudflare's or Google's DNS-over-HTTPS service. Common causes: a privacy extension or ad blocker that blocks DoH endpoints, a company network or firewall, or a captive portal. Try another network or browser profile. The [helper Worker](Optional-Worker) is tried as a last resort.
 
 ## DKIM shows "Unknown" or "not found"
 
@@ -38,7 +36,7 @@ Senders **must not follow redirects** for the policy file (RFC 8461). A common c
 curl -sI https://mta-sts.example.com/.well-known/mta-sts.txt   # expect HTTP 200, content-type text/plain
 ```
 
-Signet's score only checks the `_mta-sts` DNS record, so a broken file can still score 100 — check the file yourself, or deploy the [Optional Worker](Optional-Worker) which tests it (and refuses redirects).
+Signet's score only checks the `_mta-sts` DNS record, so a broken file can still score 100. The MTA-STS card in the report fetches the file through the [helper Worker](Optional-Worker) and shows any problem — including a redirect.
 
 ## DMARC reports aren't arriving
 

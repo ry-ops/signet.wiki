@@ -1,5 +1,3 @@
-# Testing
-
 ```sh
 npm test     # node --test test/*.test.mjs
 ```

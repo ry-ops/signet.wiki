@@ -1,5 +1,3 @@
-# DMARC — the policy
-
 **Domain-based Message Authentication, Reporting and Conformance** ([RFC 7489](https://www.rfc-editor.org/rfc/rfc7489)) ties SPF and DKIM to the address people actually see in the **From** line, tells receivers what to do with mail that fails, and asks them to send you reports.
 
 ```

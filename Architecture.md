@@ -1,6 +1,4 @@
-# Architecture
-
-Signet is a static site. All checking happens in the visitor's browser against public DNS-over-HTTPS. An optional Cloudflare Worker fills the two gaps a browser can't.
+Signet is a static site. All checking happens in the visitor's browser against public DNS-over-HTTPS. A small helper Worker (`signet-api.ry-ops.dev`) fills the two gaps a browser can't: the MTA-STS policy file and the BIMI logo.
 
 ```
  browser (github.io page)
@@ -9,7 +7,7 @@ Signet is a static site. All checking happens in the visitor's browser against p
  │                                                                           │
  │  makeResolver() ──fetch──▶ cloudflare-dns.com (JSON)                       │
  │       │            └fail─▶ dns.google/resolve (JSON)                        │
- │       │            └fail─▶ <workerUrl>/dns  (only if configured)            │
+ │       │            └fail─▶ signet-api.ry-ops.dev/dns (helper Worker)       │
  │       ▼                                                                   │
  │  Promise.all([checkSpf, checkDmarc, checkDkim, checkMx,                    │
  │               checkMtaStsDns, checkTlsRpt, checkBimiDns])                  │
@@ -79,4 +77,5 @@ and a `grade` of `pass`, `warn`, `fail` or `unknown` (lookup failed).
 - **CI** (`.github/workflows/ci.yml`): tests, syntax check of site and Worker, and the Pages build, on every PR and push to `main`.
 - **Pages** (`.github/workflows/pages.yml`): on push to `main` touching `site/`, the build script or the workflow — tests again, builds `_site`, deploys with `actions/deploy-pages`.
 - **Dependabot** keeps the SHA-pinned actions current.
-- The optional Worker is deployed separately with Wrangler — see [Optional Worker](Optional-Worker).
+- **CodeQL** (`.github/workflows/codeql.yml`) scans the actions, JavaScript and Python on every PR, push and weekly.
+- The helper Worker is deployed separately — with the Deploy to Cloudflare button or Wrangler; see [Optional Worker](Optional-Worker).

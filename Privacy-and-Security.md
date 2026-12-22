@@ -1,10 +1,8 @@
-# Privacy and Security
-
 ## What happens when you press Check
 
 - Your browser sends DNS questions **directly** to Cloudflare's public DNS-over-HTTPS service (`cloudflare-dns.com`), and to Google's (`dns.google`) only if Cloudflare fails. Those services see the names being looked up, as with any DNS query; see their own privacy policies.
-- If the site is configured with the [Optional Worker](Optional-Worker), the browser may also call it — for the MTA-STS file and BIMI logo, or as a last DNS fallback. The Worker stores nothing.
-- **No server run by the project ever sees what you look up.** There is no backend and no database.
+- When a domain publishes **MTA-STS or BIMI**, the browser asks Signet's [helper Worker](Optional-Worker) (`signet-api.ry-ops.dev`) to fetch the policy file or logo, because browsers can't read files from other sites. It sends **only the domain name**. The helper is also the last DNS fallback if both public resolvers fail.
+- The helper **stores nothing** and its logs are off. There is no database and no account system.
 
 ## What is stored
 
@@ -22,7 +20,7 @@
 - Static files only, served by GitHub Pages over HTTPS.
 - No dependencies: the site is about 1,400 lines of plain JavaScript, so there's no package supply chain to compromise. Development uses only Node's built-in test runner.
 - CI and deploy workflows pin every GitHub Action to a commit SHA, run with read-only permissions (Pages write permission only in the deploy job), and Dependabot proposes updates.
-- The Worker refuses arbitrary URLs, caps response sizes, refuses MTA-STS redirects, and restricts browser callers via `ALLOWED_ORIGINS`.
+- The helper Worker refuses arbitrary URLs, caps response sizes, refuses MTA-STS redirects, and restricts browser callers via `ALLOWED_ORIGINS`.
 
 ## Reporting a problem
 

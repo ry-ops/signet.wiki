@@ -16,7 +16,7 @@
 
 **Under the hood**
 - [Architecture](Architecture)
-- [Optional Worker](Optional-Worker)
+- [Helper Worker (deploy)](Optional-Worker)
 - [Privacy and Security](Privacy-and-Security)
 - [Design Decisions](Design-Decisions)
 
