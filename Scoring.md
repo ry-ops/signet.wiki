@@ -2,7 +2,7 @@ The score is **100 points in 14 small, named checks**. Every missing point has a
 
 | Area | Check (id) | Points | Earned when |
 | --- | --- | ---: | --- |
-| **SPF** | `spf-record` | 10 | A `v=spf1` record exists |
+| **SPF** | `spf-record` | 10 | A `v=spf1` record exists and receivers can evaluate it (no permanent error, such as an include with no SPF record) |
 | | `spf-limit` | 5 | ≤ 10 DNS lookups and ≤ 2 void lookups |
 | | `spf-all` | 5 | Ends in `-all` or `~all` |
 | | `spf-clean` | 5 | No `ptr`, no broken includes, no void lookups, not over 450 characters |
@@ -23,7 +23,10 @@ The score is **100 points in 14 small, named checks**. Every missing point has a
 ## Rules that keep it fair
 
 - **Non-sending domains** (null MX) get `dkim-key`, `dkim-strong`, `tls-rpt` and `mta-sts` automatically; their `dmarc-reject` step is folded into `quarantine` and suggested as `reject` directly.
-- **Failed lookups aren't failures.** If DNS doesn't answer for SPF, DKIM or DMARC, those checks are listed as *Couldn't check* — they don't cost points and don't become steps.
+- **Failed lookups aren't failures.** If DNS doesn't answer for SPF, DKIM or DMARC, or for a report provider's permission record, those checks are listed as *Couldn't check* — they don't become steps.
+- **Inherited policies are tightened with `sp=`.** A subdomain without its own `_dmarc` record uses its parent's; the steps change the parent's `sp=` (which covers subdomains), never its `p=`.
+- **Broken records are repaired, not replaced.** A DMARC record with errors is suggested back with only the unreadable parts removed, so your report address stays.
+- **A `redirect=` record keeps its redirect.** Signet never suggests adding an `all` to it, because that would make receivers ignore the redirect.
 - **Dependent checks are covered.** If there's no SPF record, the three other SPF checks don't each become a step: the "Publish an SPF record" step carries their points (its gain is 25, not 10), because the suggested record satisfies them all.
 
 ## How steps are built

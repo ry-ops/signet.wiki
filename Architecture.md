@@ -68,7 +68,8 @@ and a `grade` of `pass`, `warn`, `fail` or `unknown` (lookup failed).
 
 ## Rendering and the page
 
-- `site/index.html` and `404.html` are **generated** by `scripts/page.py` (text, FAQ, JSON-LD structured data, section numbering). The drawings are inline SVG from `scripts/art.py`, each with a still frame, respecting `prefers-reduced-motion` and a Pause control.
+- `site/index.html` and `404.html` are **generated** by `scripts/page.py` (text, FAQ, JSON-LD structured data, section numbering). The drawings are inline SVG from `scripts/art.py`, each with a still frame, respecting `prefers-reduced-motion` and a Pause control. `page.py` also writes the page's Content Security Policy.
+- The README's animated SVGs (`docs/anim/`) are drawn by `scripts/readme-art.mjs` from real runs of `site/js` and `worker/src` on a fake zone; a test keeps them in step with the code.
 - The *How it works* drawing labels each box with a real function name and its test count, produced by `scripts/testcounts.mjs`.
 - `scripts/build.mjs` copies `site/` to `_site/` and inlines `styles.css`; that's what GitHub Pages serves.
 

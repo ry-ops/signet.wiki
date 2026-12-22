@@ -28,7 +28,7 @@ A message **passes DMARC** if SPF *or* DKIM passes **and** the domain that passe
 | `sp` | Warns when weaker than `p`. |
 | `pct` | Warns when under 100. |
 | `rua` present and valid | Addresses must look like `mailto:…`. |
-| **Report permission** | For every `rua`/`ruf` address on **another** domain, that domain must publish `<yourdomain>._report._dmarc.<theirdomain>` with `v=DMARC1` (or a wildcard `*._report._dmarc.<theirdomain>`). Without it, receivers won't send the reports. |
+| **Report permission** | For every `rua`/`ruf` address on **another** domain, that domain must publish `<yourdomain>._report._dmarc.<theirdomain>` with `v=DMARC1` (or a wildcard `*._report._dmarc.<theirdomain>`). Without it, receivers won't send the reports. For an inherited policy the permission is checked for the parent domain that published it. Up to 10 outside domains are checked. |
 
 ### Report permission, explained
 

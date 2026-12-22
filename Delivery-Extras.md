@@ -5,7 +5,7 @@ Four records beyond SPF, DKIM and DMARC. Two of them (TLS-RPT and MTA-STS) are w
 `example.com. MX 10 mx1.example.net.` — the servers that accept mail for the domain, in priority order (lower first).
 
 - **No MX**: the domain can't receive mail (senders may fall back to its A record). Warning.
-- **Null MX** ([RFC 7505](https://www.rfc-editor.org/rfc/rfc7505)): a single `MX 0 .` says "this domain never receives mail". Pass. Signet then treats the domain as **non-sending**: DKIM and the extras are awarded automatically, and it steers you to `v=spf1 -all` and `p=reject` — the right setup for a parked domain.
+- **Null MX** ([RFC 7505](https://www.rfc-editor.org/rfc/rfc7505)): a single `MX 0 .` says "this domain never receives mail". Pass. Signet then treats the domain as **non-sending**: DKIM and the extras are awarded automatically, and it steers you to `v=spf1 -all` and `p=reject` — the right setup for a parked domain. A null MX must be the **only** MX record and use preference 0; Signet fails it next to real servers and warns about another preference.
 - **DNSSEC**: Signet shows whether the resolver validated the answers' signatures (the DNS **AD** flag).
 
 ## TLS-RPT — encryption failure reports

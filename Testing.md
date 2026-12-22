@@ -2,7 +2,7 @@
 npm test     # node --test test/*.test.mjs
 ```
 
-**67 tests in 8 files**, covering **all 38 exported functions**. They run offline in well under a second.
+**87 tests in 9 files**, covering **all 42 exported functions**. They run offline in well under a second.
 
 | File | Tests | Covers |
 | --- | ---: | --- |
@@ -42,6 +42,7 @@ Two tests keep the site honest:
 
 - **Test counts on the page match the tests** — the *How it works* drawing and function table show per-function counts from `scripts/testcounts.mjs`. Add a test without regenerating the page and `npm test` fails with a message telling you to run `python3 scripts/page.py site`.
 - **Every exported function has at least one test** — add an export without a test and the suite fails.
+- **The README animations match the code** — `test/readme-art.test.mjs` re-runs `scripts/readme-art.mjs` and fails if any SVG in `docs/anim/` differs, loses its title, description or reduced-motion rule, or drops out of the README. Run `node scripts/readme-art.mjs` after changing a check.
 
 Run the counter on its own to see the full per-file and per-function breakdown:
 
