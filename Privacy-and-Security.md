@@ -26,4 +26,4 @@
 
 ## Reporting a problem
 
-Open an issue at https://github.com/ry-ops/signet/issues. For something sensitive, please use GitHub's private vulnerability reporting on the repository's **Security** tab if available, rather than a public issue.
+For a security problem, report it privately with GitHub's **Report a vulnerability** form on the repository's Security tab ([direct link](https://github.com/ry-ops/signet/security/advisories/new)); see [SECURITY.md](https://github.com/ry-ops/signet/blob/main/SECURITY.md). Anything else: open an issue at https://github.com/ry-ops/signet/issues.
